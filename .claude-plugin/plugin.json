@@ -1,0 +1,12 @@
+{
+  "name": "agent-fleet-dispatcher-agent",
+  "description": "Sizes each request as small, medium, large or research, then runs it inline or through the fewest agents with a checked plan and parallel launches. Use when a task may need more than one coding sub-agent, when agents are slow or wasteful, to plan parallel builders without file clashes or to check a plan before launch. Not for routing business asks to department heads (use chief-of-staff-agent) or for writing and linting one brief (use task-brief-writer-agent).",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/agent-fleet-dispatcher-agent",
+  "repository": "https://github.com/bhaweshtibrewal/agent-fleet-dispatcher-agent",
+  "license": "Apache-2.0",
+  "keywords": ["ai-ops", "agent skill", "xtarvrse"]
+}

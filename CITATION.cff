@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "Agent Fleet Dispatcher Agent"
+abstract: "Agent Fleet Dispatcher Agent: an open-source AI crew member for Claude Code and any agent that reads AGENTS.md. Job title: Agent Fleet Dispatcher. It sizes each request as small, medium, large or research, then runs it inline or through the fewest agents with a checked plan and parallel launches. Apache-2.0."
+authors:
+  - given-names: "Bhawesh"
+    family-names: "Tibrewal"
+repository-code: "https://github.com/bhaweshtibrewal/agent-fleet-dispatcher-agent"
+url: "https://github.com/bhaweshtibrewal/xtarvrse-skills"
+license: Apache-2.0
+version: "0.1.0"
+date-released: 2026-12-30
+keywords:
+  - "Agent Fleet Dispatcher AI agent"
+  - "multi-agent orchestration"
+  - "subagent dispatcher"
+  - "task sizing"
+  - "agent fleet dispatcher agent skill"
+  - "Claude Code skill"
+  - "AI crew member"
+  - "open-source AI agent"
+  - "AI agent skill"
+  - "Agent Skills format"
+  - "Claude skill"
+  - "ChatGPT skill"
+  - "Gemini skill"
+  - "Codex skill"
+  - "AGENTS.md"
