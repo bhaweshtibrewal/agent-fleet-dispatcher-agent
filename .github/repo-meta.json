@@ -1,6 +1,6 @@
 {
   "description": "Agent Fleet Dispatcher Agent: a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It sizes each request as small, medium, large or research, then runs it inline or through the fewest agents with a checked plan and parallel launches. Apache-2.0.",
-  "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
+  "homepage": "https://bhaweshtibrewal.github.io/xtarvrse-skills/agent-fleet-dispatcher-agent/",
   "topics": [
     "multi-agent",
     "orchestration",
