@@ -123,27 +123,27 @@
 <line x1="1056.8" y1="209.0" x2="964.5" y2="153.7" stroke="#0E8273" stroke-opacity="0.4" stroke-width="1.2"/>
 <line x1="722.9" y1="94.9" x2="718.1" y2="81.4" stroke="#0E8273" stroke-opacity="0.4" stroke-width="1.2"/>
 <line x1="722.9" y1="94.9" x2="812.3" y2="209.6" stroke="#0E8273" stroke-opacity="0.4" stroke-width="1.2"/>
-<circle cx="718.1" cy="81.4" r="20" fill="url(#halo)"/>
+<circle cx="718.1" cy="81.4" r="20" fill="#0E8273" fill-opacity=".14"/>
 <circle cx="718.1" cy="81.4" r="4.2" fill="#0E8273"/>
-<circle cx="718.1" cy="81.4" r="9" fill="none" stroke="#0E8273" stroke-opacity=".45"/>
-<circle cx="1075.7" cy="282.0" r="20" fill="url(#halo)"/>
+<circle cx="718.1" cy="81.4" r="9" fill="none" stroke="#0E8273" stroke-opacity=".5"/>
+<circle cx="1075.7" cy="282.0" r="20" fill="#0E8273" fill-opacity=".14"/>
 <circle cx="1075.7" cy="282.0" r="4.2" fill="#0E8273"/>
-<circle cx="1075.7" cy="282.0" r="9" fill="none" stroke="#0E8273" stroke-opacity=".45"/>
-<circle cx="812.3" cy="209.6" r="20" fill="url(#halo)"/>
+<circle cx="1075.7" cy="282.0" r="9" fill="none" stroke="#0E8273" stroke-opacity=".5"/>
+<circle cx="812.3" cy="209.6" r="20" fill="#0E8273" fill-opacity=".14"/>
 <circle cx="812.3" cy="209.6" r="4.2" fill="#0E8273"/>
-<circle cx="812.3" cy="209.6" r="9" fill="none" stroke="#0E8273" stroke-opacity=".45"/>
-<circle cx="964.5" cy="153.7" r="20" fill="url(#halo)"/>
+<circle cx="812.3" cy="209.6" r="9" fill="none" stroke="#0E8273" stroke-opacity=".5"/>
+<circle cx="964.5" cy="153.7" r="20" fill="#0E8273" fill-opacity=".14"/>
 <circle cx="964.5" cy="153.7" r="4.2" fill="#0E8273"/>
-<circle cx="964.5" cy="153.7" r="9" fill="none" stroke="#0E8273" stroke-opacity=".45"/>
-<circle cx="903.2" cy="325.9" r="20" fill="url(#halo)"/>
+<circle cx="964.5" cy="153.7" r="9" fill="none" stroke="#0E8273" stroke-opacity=".5"/>
+<circle cx="903.2" cy="325.9" r="20" fill="#0E8273" fill-opacity=".14"/>
 <circle cx="903.2" cy="325.9" r="4.2" fill="#0E8273"/>
-<circle cx="903.2" cy="325.9" r="9" fill="none" stroke="#0E8273" stroke-opacity=".45"/>
-<circle cx="1056.8" cy="209.0" r="20" fill="url(#halo)"/>
+<circle cx="903.2" cy="325.9" r="9" fill="none" stroke="#0E8273" stroke-opacity=".5"/>
+<circle cx="1056.8" cy="209.0" r="20" fill="#0E8273" fill-opacity=".14"/>
 <circle cx="1056.8" cy="209.0" r="4.2" fill="#0E8273"/>
-<circle cx="1056.8" cy="209.0" r="9" fill="none" stroke="#0E8273" stroke-opacity=".45"/>
-<circle cx="722.9" cy="94.9" r="20" fill="url(#halo)"/>
+<circle cx="1056.8" cy="209.0" r="9" fill="none" stroke="#0E8273" stroke-opacity=".5"/>
+<circle cx="722.9" cy="94.9" r="20" fill="#0E8273" fill-opacity=".14"/>
 <circle cx="722.9" cy="94.9" r="4.2" fill="#0E8273"/>
-<circle cx="722.9" cy="94.9" r="9" fill="none" stroke="#0E8273" stroke-opacity=".45"/>
+<circle cx="722.9" cy="94.9" r="9" fill="none" stroke="#0E8273" stroke-opacity=".5"/>
 <circle cx="529.6" cy="158.9" r="1.1" fill="#7A766E" fill-opacity=".5"/>
 <circle cx="498.5" cy="364.9" r="0.8" fill="#7A766E" fill-opacity=".5"/>
 <circle cx="782.2" cy="53.6" r="0.7" fill="#7A766E" fill-opacity=".5"/>
@@ -207,9 +207,9 @@
 <rect width="1280" height="400" fill="url(#fade)"/>
 </g>
 <rect x=".5" y=".5" width="1279" height="399" rx="18" fill="none" stroke="#E2DED6"/>
-<rect x="56" y="52" width="314" height="30" rx="15" fill="#F1EFEA" stroke="#E2DED6"/>
+<rect x="56" y="52" width="440" height="30" rx="15" fill="#F1EFEA" stroke="#E2DED6"/>
 <circle cx="73" cy="67" r="4.5" fill="#0E8273"/>
-<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#45433F">XTARVRSE SKILLS  ·  OPERATIONS</text>
+<text x="87" y="72" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12.5" letter-spacing="1.4" fill="#45433F">BHAWESH TIBREWAL  ·  AI AGENT  ·  OPERATIONS</text>
 <text x="53" y="185" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="47" font-weight="700" letter-spacing="-1.4" fill="#0E0E11">Agent Fleet Dispatcher Agent</text>
 <text x="56" y="229" font-family="Geist, Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="22" fill="#45433F">Size every request and run it with the fewest agents</text>
 <rect x="56.5" y="303.5" width="633" height="41" rx="20" fill="#F1EFEA" stroke="#E2DED6"/>

@@ -2,12 +2,10 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Agent Fleet Dispatcher Agent: Size every request and run it with the fewest agents. A free, open-source AI agent skill from Xtarvrse Skills." width="100%">
+  <img src="assets/banner-light.png" alt="Agent Fleet Dispatcher Agent: Size every request and run it with the fewest agents. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Agent Fleet Dispatcher Agent: AI agent skill
-
-**Size every request and run it with the fewest agents**
 
 [![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/agent-fleet-dispatcher-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/agent-fleet-dispatcher-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/agent-fleet-dispatcher-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/agent-fleet-dispatcher-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/agent-fleet-dispatcher-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/agent-fleet-dispatcher-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/agent-fleet-dispatcher-agent/SKILL.md)
 
