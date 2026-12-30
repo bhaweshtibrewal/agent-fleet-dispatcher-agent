@@ -1,13 +1,13 @@
 ---
 name: agent-fleet-dispatcher-agent
 description: >-
-  Sizes each request as small, medium, large or research, then runs it inline or through the fewest agents with a checked plan and parallel launches. Use when a task may need more than one coding sub-agent, when agents are slow or wasteful, to plan parallel builders without file clashes or to check a plan before launch. Not for routing business asks to department heads (use chief-of-staff-agent) or for writing and linting one brief (use task-brief-writer-agent).
+  Use when a task may need more than one coding agent: planning parallel builders, checking a plan before launch, finding out why a simple change is slow with so many agents or deciding whether to use agents at all. Also for sending research to several readers at once and for keeping your main session from running too long. Sizes every ask as small, medium, large or research, does small work itself and checks a written plan so two agents never write the same file, then prints which tasks can start together. Not for routing business asks to department heads (use chief-of-staff-agent) or for writing and linting one brief (use task-brief-writer-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/agent-fleet-dispatcher-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Agent Fleet Dispatcher Agent
@@ -186,8 +186,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `agent-fleet-dispatcher-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/agent-fleet-dispatcher-agent and opens a pull request that adds the
-  text to `skills/agent-fleet-dispatcher-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/agent-fleet-dispatcher-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

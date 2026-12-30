@@ -1,0 +1,5 @@
+GOAL: add a bird-count page with a form and an API
+T1 | owner: api-builder | writes: server/birds/, tests/birds/ | needs: - | done: `pytest tests/birds -q` passes
+T2 | owner: ui-builder | writes: web/birds/form.tsx | needs: T1 | done: web/birds/form.tsx exists
+T3 | owner: reviewer | writes: none | needs: T1, T2 | done: review/findings.md exists
+GATES: none

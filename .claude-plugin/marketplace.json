@@ -1,6 +1,6 @@
 {
   "name": "agent-fleet-dispatcher-agent",
-  "description": "Sizes each request as small, medium, large or research, then runs it inline or through the fewest agents with a checked plan and parallel launches. Use when a task may need more than one coding sub-agent, when agents are slow or wasteful, to plan parallel builders without file clashes or to check a plan before launch. Not for routing business asks to department heads (use chief-of-staff-agent) or for writing and linting one brief (use task-brief-writer-agent).",
+  "description": "Use when a task may need more than one coding agent: planning parallel builders, checking a plan before launch, finding out why a simple change is slow with so many agents or deciding whether to use agents at all. Also for sending research to several readers at once and for keeping your main session from running too long. Sizes every ask as small, medium, large or research, does small work itself and checks a written plan so two agents never write the same file, then prints which tasks can start together. Not for routing business asks to department heads (use chief-of-staff-agent) or for writing and linting one brief (use task-brief-writer-agent).",
   "owner": {
     "name": "Bhawesh Tibrewal"
   },
@@ -8,7 +8,7 @@
     {
       "name": "agent-fleet-dispatcher-agent",
       "source": "./",
-      "description": "Sizes each request as small, medium, large or research, then runs it inline or through the fewest agents with a checked plan and parallel launches. Use when a task may need more than one coding sub-agent, when agents are slow or wasteful, to plan parallel builders without file clashes or to check a plan before launch. Not for routing business asks to department heads (use chief-of-staff-agent) or for writing and linting one brief (use task-brief-writer-agent)."
+      "description": "Use when a task may need more than one coding agent: planning parallel builders, checking a plan before launch, finding out why a simple change is slow with so many agents or deciding whether to use agents at all. Also for sending research to several readers at once and for keeping your main session from running too long. Sizes every ask as small, medium, large or research, does small work itself and checks a written plan so two agents never write the same file, then prints which tasks can start together. Not for routing business asks to department heads (use chief-of-staff-agent) or for writing and linting one brief (use task-brief-writer-agent)."
     }
   ]
 }
