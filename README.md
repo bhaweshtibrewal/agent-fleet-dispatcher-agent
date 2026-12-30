@@ -1,15 +1,25 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-    <img src="assets/banner-light.png" alt="Agent Fleet Dispatcher Agent: Sizes each ask and runs the right number of helper agents with clear limits and clean hand-backs. An open-source AI agent skill." width="100%">
-  </picture>
-</p>
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
+  <img src="assets/banner-light.png" alt="Agent Fleet Dispatcher Agent: Size every request and run it with the fewest agents. A free, open-source AI agent skill from Xtarvrse Skills." width="100%">
+</picture>
 
 # Agent Fleet Dispatcher Agent: AI agent skill
 
-**Agent Fleet Dispatcher Agent** (job title: Agent Fleet Dispatcher) is a free, open-source AI agent skill. It sizes each request as small, medium, large or research, then runs it inline or through the fewest agents with a checked plan and parallel launches. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Size every request and run it with the fewest agents**
 
-[![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-30363d)](LICENSE) [![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-30363d)](CHANGELOG.md) [![Agent Skills format](https://img.shields.io/badge/format-Agent%20Skills-30363d)](skills/agent-fleet-dispatcher-agent/SKILL.md) [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-30363d)](.claude-plugin/plugin.json) [![Checks](https://github.com/bhaweshtibrewal/agent-fleet-dispatcher-agent/actions/workflows/check.yml/badge.svg)](https://github.com/bhaweshtibrewal/agent-fleet-dispatcher-agent/actions/workflows/check.yml)
+[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/agent-fleet-dispatcher-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/agent-fleet-dispatcher-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/agent-fleet-dispatcher-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/agent-fleet-dispatcher-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/agent-fleet-dispatcher-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/agent-fleet-dispatcher-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/agent-fleet-dispatcher-agent/SKILL.md)
+
+**Works with**
+
+![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+
+[Install](#quick-install) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [When to use it](#when-to-use-it) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+
+</div>
+
+**Agent Fleet Dispatcher Agent** (job title: Agent Fleet Dispatcher) is a free, open-source AI agent skill. It sizes each request as small, medium, large or research, then runs it inline or through the fewest agents with a checked plan and parallel launches. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 > **Part of Xtarvrse Skills: https://github.com/bhaweshtibrewal/xtarvrse-skills**
 
