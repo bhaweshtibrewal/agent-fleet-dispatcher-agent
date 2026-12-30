@@ -2,6 +2,17 @@
 
 All notable changes to Agent Fleet Dispatcher Agent are listed here. Versions follow semantic versioning.
 
+## v0.4.1
+
+Fixes to `plan_check.py`. Check plans that use patterns such as `src/*.py` once more: some passed although two agents could write the same file.
+
+- Fixed: one task that writes `src/a.py` and another that writes `src/*.py` passed and were launched together. Patterns (`*`, `**`, `?` and `{a,b}`), `./` and `../`, backticks and upper or lower case are compared now.
+- Fixed: a task line in the wrong format, for example with a bullet in front, was skipped without a word. It is an error now.
+- Fixed: a misspelled cell such as `write:` was ignored, so its paths were never compared. It is an error now.
+- Fixed: a task id used twice hid the first task. It is an error now.
+- Fixed: an empty `GATES:` line passed. Write `GATES: none` when nothing needs a person.
+- A plan file that cannot be read is exit 2 with one line.
+
 ## v0.4.0
 
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.

@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/agent-fleet-dispatcher-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.4.0"
+  version: "0.4.1"
 ---
 
 # Agent Fleet Dispatcher Agent
@@ -143,6 +143,11 @@ path, URL or measured number goes back to the plan.
 - A size line, then either the work itself (S), one brief (M), a checked plan with waves (L) or reader briefs (R).
   Brief and hand-back templates are in `references/running-the-fleet.md`.
 - A short report when the work lands.
+
+## What the script does not see
+
+`plan_check.py` compares the paths that the plan names. It does not see files that a task changes without saying so (a lock file for example). It cannot tell that a full path and a relative path are the same file.
+It checks that a done line can be checked, not that it proves the right thing.
 
 ## Quality checklist
 
