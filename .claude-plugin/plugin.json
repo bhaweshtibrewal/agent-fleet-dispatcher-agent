@@ -1,7 +1,7 @@
 {
   "name": "agent-fleet-dispatcher-agent",
   "description": "Use when several coding agents worked at the same time or are about to: \"can I merge these branches\", \"my agents overwrote each other\", \"it merged fine and now it is broken\", planning parallel builders, checking a plan before launch, why a simple change is slow with so many agents or deciding whether to use agents at all. Checks finished branches before the merge: conflicts, two migrations with one number, a file one agent deleted and another still imports, two versions of one package, a test that was switched off, work never committed and files outside a task's paths. Also sizes every ask as small, medium, large or research, checks a written plan so two agents never write the same file and keeps your main session from running too long. Not for routing business asks to department heads (use chief-of-staff-agent) or for writing and linting one brief (use task-brief-writer-agent).",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "author": {
     "name": "Bhawesh Tibrewal"
   },

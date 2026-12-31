@@ -2,6 +2,12 @@
 
 All notable changes to Agent Fleet Dispatcher Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+- The page has a new title: "Agent Fleet Dispatcher: run many coding agents and know what is safe to merge". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.1
 
 - Fixed: `land_check.py` could start a program that the `.git/config` of the checked repo names: a merge driver, a filter or the program of a remote. A plain `git clone` does not carry that config, a zip or a copied folder does. It starts none of them now. **So a merge driver of your own is not used: a file that needs it is shown as an ordinary merge.**
