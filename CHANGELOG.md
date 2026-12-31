@@ -2,6 +2,12 @@
 
 All notable changes to Agent Fleet Dispatcher Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `scripts/land_check.py` checks the finished branches of several agents together before you merge. It finds conflicts, two numbered files with one number, a file one branch removes and another still names, two versions of one package, changes outside a task's write paths, work that was never committed, tests that were removed or skipped, lock files changed twice and one function written twice. It reads git and changes nothing. Tests and a demo included.
+- Changed: `SKILL.md` starts with what you have (branches, a broken merge, a feature) and gives a result before it asks. The set-up asks 3 questions in place of 5.
+- Changed: how many agents one person can answer moved to `references/running-the-fleet.md`.
+
 ## v0.4.1
 
 Fixes to `plan_check.py`. Check plans that use patterns such as `src/*.py` once more: some passed although two agents could write the same file.
