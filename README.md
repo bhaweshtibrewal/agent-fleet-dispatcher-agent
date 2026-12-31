@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Agent Fleet Dispatcher Agent: Size every request and run it with the fewest agents. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Agent Fleet Dispatcher Agent: Know what breaks before you merge the work of several coding agents. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Agent Fleet Dispatcher Agent: AI agent skill
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of plan_check.py: a plan where two agents write the same folder fails, then passes once one waits." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of land_check.py on an invented repo: four things that break after the merge of three agent branches and two to look at." width="100%"></picture></p>
 
 </div>
 
@@ -41,27 +41,27 @@ changes nothing. Run it inside `skills/agent-fleet-dispatcher-agent/`.
 
 ## What it does
 
+<h3>The order to merge in</h3>
+
+<img align="right" src="assets/row-1.svg" alt="The order to merge in: quoted from the worked example" width="470">
+
+You hear what to repair first and which branch goes in before which.
+
+<br clear="all">
+
+<h3>Two agents, one folder</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Two agents, one folder: a captured run" width="470">
+
+A plan is checked before the start. Two agents that would write in the same place are stopped there.
+
+<br clear="all">
+
 <h3>Small jobs stay with you</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Small jobs stay with you: a captured run" width="470">
+<img align="right" src="assets/row-3.svg" alt="Small jobs stay with you: a captured run" width="470">
 
 One file in one area is sized as small, so you do it yourself and no agent is launched.
-
-<br clear="all">
-
-<h3>Risky work gets a plan and a review</h3>
-
-<img align="right" src="assets/row-2.svg" alt="Risky work gets a plan and a review: a captured run" width="470">
-
-Money, security or a wide change is sized as large: a written plan, launch waves and one independent review.
-
-<br clear="all">
-
-<h3>Research is split into narrow questions</h3>
-
-<img align="right" src="assets/row-3.svg" alt="Research is split into narrow questions: a captured run" width="470">
-
-Readers run in parallel with one question each and short answers that cite their sources.
 
 <br clear="all">
 
@@ -92,12 +92,11 @@ wrapped. To repeat them:
 
 ```bash
 git clone https://github.com/bhaweshtibrewal/agent-fleet-dispatcher-agent
-cd agent-fleet-dispatcher-agent/examples
+cd agent-fleet-dispatcher-agent/skills/agent-fleet-dispatcher-agent
+python3 scripts/land_check.py demo
+cd "$(git rev-parse --show-toplevel)/examples"
 python3 ../skills/agent-fleet-dispatcher-agent/scripts/plan_check.py check clash.txt
-python3 ../skills/agent-fleet-dispatcher-agent/scripts/plan_check.py check fixed.txt
 python3 ../skills/agent-fleet-dispatcher-agent/scripts/plan_check.py size --files 1 --areas 1
-python3 ../skills/agent-fleet-dispatcher-agent/scripts/plan_check.py size --files 12 --areas 3 --risky
-python3 ../skills/agent-fleet-dispatcher-agent/scripts/plan_check.py size --research
 ```
 
 </details>
