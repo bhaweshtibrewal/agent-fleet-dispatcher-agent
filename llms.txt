@@ -1,6 +1,6 @@
 # Agent Fleet Dispatcher Agent
 
-> Agent Fleet Dispatcher Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It sizes each request as small, medium, large or research, then runs it inline or through the fewest agents with a checked plan and parallel launches. Free under Apache-2.0.
+> Agent Fleet Dispatcher Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. Know what breaks before you merge the work of several coding agents. Checks finished branches before the merge: conflicts, two migrations with one number, a file one agent deleted and another still imports, two versions of one package, a test that was switched off, work never committed and files outside a task's paths. Free under Apache-2.0.
 
 Agent Fleet Dispatcher Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/agent-fleet-dispatcher-agent. Apache-2.0. See NOTICE.
