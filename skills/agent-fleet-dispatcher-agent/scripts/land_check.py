@@ -20,9 +20,12 @@ LOOK lines (open them once):
   WRITTEN TWICE  two branches add a function or class with one name in different files
 
 Exit 0 no STOP line, 1 a STOP line, 2 nothing was checked, 3 no STOP line but a part could not be checked.
+It starts no program that the repo's own git config names. So it merges without the repo's own merge drivers, and a file behind a
+filter that is not Git LFS is NOT CHECKED for work that is in no commit.
 It does not run the tests and does not know whether the code is right. Standard library and git only.
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -47,24 +50,92 @@ class Stop(Exception):
     pass
 
 
+def safe_git(folder, *args, data=b""):
+    """git for a folder that may come from somebody else: no program named in its .git/config starts (fsmonitor, hook, pager,
+    signature check, fetch). Not for status, add, checkout or a diff of working files: those start the filters the config names.
+    Gives return code 127 when git did not run."""
+    env = dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0", GIT_NO_LAZY_FETCH="1", GIT_ALLOW_PROTOCOL="none", LC_ALL="C")
+    cmd = ["git", "--no-pager", "-C", str(folder), "-c", "core.fsmonitor=false", "-c", "core.hooksPath=" + os.devnull,
+           "-c", "log.showSignature=false", *args]
+    try:
+        return subprocess.run(cmd, input=data, capture_output=True, env=env, timeout=60)
+    except (OSError, subprocess.TimeoutExpired):
+        return subprocess.CompletedProcess(cmd, 127, b"", b"git did not run")
+
+
+def not_committed(folder, names=None):
+    """Which of these names (all when none are given) are not in the last commit as they are now. None when git has no list for this
+    folder. It compares the content itself, because git status starts the filters a folder's config names. A file that goes through such a filter (Git LFS)
+    is left out: nobody knows without starting it."""
+    listed = safe_git(folder, "ls-files", "-z", "--cached", "--others", "--exclude-standard")
+    if listed.returncode:
+        return None
+    kept = {}
+    for entry in safe_git(folder, "ls-tree", "-r", "-z", "HEAD").stdout.split(b"\0"):
+        info, _, name = entry.partition(b"\t")
+        if b" blob " in info:
+            kept[os.fsdecode(name)] = info.split()[2].decode()
+    known = set(kept) | {os.fsdecode(n) for n in listed.stdout.split(b"\0")}
+    names = [n for n in (known if names is None else names) if n in known and not Path(folder, n).is_dir()]
+    attrs = safe_git(folder, "check-attr", "-z", "--stdin", "filter", "ident", "working-tree-encoding", data=b"\0".join(map(os.fsencode, names))).stdout.split(b"\0")
+    filtered = {os.fsdecode(n) for n, value in zip(attrs[::3], attrs[2::3]) if value not in (b"unspecified", b"unset")}
+    out = set()
+    for n in names:
+        p = Path(folder, n)
+        try:
+            body = os.fsencode(os.readlink(p)) if p.is_symlink() else p.read_bytes()
+        except OSError:  # deleted
+            out.add(n)
+            continue
+        sha = hashlib.sha256 if len(kept.get(n, "")) == 64 else hashlib.sha1
+        same = {sha(b"blob %d\0" % len(b) + b).hexdigest() for b in (body, body.replace(b"\r\n", b"\n"))}
+        if n not in filtered and kept.get(n) not in same:
+            out.add(n)
+    return out
+
+
+def behind_filter(folder):
+    """Files that git changes on the way in and that are not the committed ones, as far as we can tell without starting that filter."""
+    names = [n for n in safe_git(folder, "ls-files", "-z").stdout.split(b"\0") if n]
+    values = safe_git(folder, "check-attr", "-z", "--stdin", "filter", data=b"\0".join(names)).stdout.split(b"\0")[2::3]
+    out = []
+    for n in (os.fsdecode(n) for n, value in zip(names, values) if value not in (b"unspecified", b"unset")):
+        kept, path = safe_git(folder, "cat-file", "blob", "HEAD:./" + n).stdout, Path(folder, n)
+        try:
+            body = path.read_bytes()
+        except OSError:  # deleted: not_committed names it
+            continue
+        if body != kept and b"oid sha256:" + hashlib.sha256(body).hexdigest().encode() not in kept[:1000]:
+            out.append(n)
+    return out
+
+
+def shown(text):
+    """Names from the repo as one line, so a file name cannot write a line of its own or hide text."""
+    text = "".join(c if c.isprintable() else "?" for c in text)
+    return text if len(text) <= 1000 else text[:1000] + "..."
+
+
 class Git:
     def __init__(self, repo):
         self.repo = str(repo)
         self.tmp = tempfile.TemporaryDirectory(prefix="land-check-")
-        self.env = dict(os.environ, GIT_OPTIONAL_LOCKS="0", LC_ALL="C")
-        store = self.run("rev-parse", "--path-format=absolute", "--git-path", "objects").strip()
-        # A trial merge writes objects. They go into a temporary folder, so the repo stays as it is.
-        self.trial = dict(self.env, GIT_OBJECT_DIRECTORY=self.tmp.name, GIT_ALTERNATE_OBJECT_DIRECTORIES=store)
+        store, shallow, kind = self.run("rev-parse", "--path-format=absolute", "--git-path", "objects", "--git-path", "shallow", "--show-object-format").splitlines()
+        # The trial merge happens in an empty repo that only borrows the objects. The repo stays as it is and no merge driver from its config starts.
+        self.raw("init", "-q", "--bare", "--template=", "--object-format=" + kind, folder=self.tmp.name)
+        Path(self.tmp.name, "objects", "info").mkdir(parents=True, exist_ok=True)
+        Path(self.tmp.name, "objects", "info", "alternates").write_bytes(os.fsencode(store) + b"\n")
+        if os.path.exists(shallow):
+            Path(self.tmp.name, "shallow").write_bytes(Path(shallow).read_bytes())
 
-    def raw(self, *args, env=None, cwd=None):
-        cmd = ["git", "-c", "core.quotepath=false", "-c", "core.fsmonitor=false", "-c", "core.hooksPath=/dev/null", *args]
-        try:
-            return subprocess.run(cmd, cwd=cwd or self.repo, env=env or self.env, capture_output=True, timeout=120)
-        except (OSError, subprocess.TimeoutExpired) as e:
-            raise Stop(f"git did not run: {e}")
+    def raw(self, *args, folder=None):
+        r = safe_git(folder or self.repo, "-c", "core.quotepath=false", *args)
+        if r.returncode == 127:
+            raise Stop("git did not run")
+        return r
 
-    def run(self, *args, **kw):
-        r = self.raw(*args, **kw)
+    def run(self, *args):
+        r = self.raw(*args)
         if r.returncode:
             raise Stop(f"git {args[0]}: {r.stderr.decode('utf-8', 'replace').strip()[:200]}")
         return r.stdout.decode("utf-8", "replace")
@@ -83,7 +154,7 @@ class Git:
 
     def conflicts(self, a, b):
         """Files git cannot merge by itself. None when this git is too old to try (before 2.38)."""
-        r = self.raw("merge-tree", "--write-tree", "--name-only", "--no-messages", "-z", a, b, env=self.trial)
+        r = self.raw("-c", "attr.tree=" + a, "merge-tree", "--write-tree", "--name-only", "--no-messages", "-z", a, b, folder=self.tmp.name)
         if r.returncode == 0:
             return []
         if r.returncode != 1:
@@ -98,7 +169,7 @@ class Branch:
         if r.returncode:
             raise Stop(f"{name} shares no history with the base")
         start = r.stdout.decode().strip()
-        parts = git.run("diff", "--no-ext-diff", "--no-textconv", "--name-status", "-M", "-z", start, self.id).split("\0")
+        parts = git.run("diff", "--no-ext-diff", "--no-textconv", "--no-relative", "--name-status", "-M", "-z", start, self.id).split("\0")
         self.added, self.changed, self.gone = [], [], []
         i = 0
         while i < len(parts) and parts[i]:
@@ -116,7 +187,7 @@ class Branch:
         self.start = start
         self.defs, self.skips = {}, []
         where = None
-        for line in git.run("diff", "--no-ext-diff", "--no-textconv", "--no-color", "-M", "-U0", start, self.id).splitlines():
+        for line in git.run("diff", "--no-ext-diff", "--no-textconv", "--no-relative", "--src-prefix=a/", "--dst-prefix=b/", "--no-color", "-M", "-U0", start, self.id).splitlines():
             if line.startswith("+++ "):
                 where = line[6:].rstrip("\t") if line.startswith("+++ b/") else None
             elif line.startswith("+") and where:
@@ -168,7 +239,7 @@ def names_it(text, gone, holder):
     if quoted.search(text):
         return True
     return holder.endswith(".py") and p.suffix == ".py" and bool(
-        re.search(rf"^\s*(?:from\s+[\w.]*\b{s}\s+import|import\s+[\w.]*\b{s}\b|from\s+[\w.]+\s+import\s+[^\n]*\b{s}\b)", text, re.M))
+        re.search(rf"^[ \t]*(?:from\s+[\w.]*\b{s}\s+import|import\s+[\w.]*\b{s}\b|from\s+[\w.]+\s+import\s+[^\n]*\b{s}\b)", text, re.M))
 
 
 def look(git, base_name, branches, tasks=None, overlap=None):
@@ -252,26 +323,35 @@ def loose(git, branches):
         hit = [b for b in branches if b.name == name]
         if not hit:
             continue
-        r = git.raw("status", "--porcelain", "-z", cwd=w["worktree"]) if os.path.isdir(w["worktree"]) else None
-        if r is None or r.returncode:
+        here = w["worktree"]
+        lost = not_committed(here) if os.path.isdir(here) else None
+        if lost is None:
             open_.append(f"{hit[0].label}: its worktree could not be read")
             continue
-        n = [x for x in r.stdout.decode("utf-8", "replace").split("\0") if x[2:3] == " "]
-        if n:
-            stop.append(("NOT COMMITTED", f"{hit[0].label}: {len(n)} file(s) in its worktree, for example {n[0][3:]}"))
+        lost |= {os.fsdecode(n) for n in safe_git(here, "diff", "--cached", "--no-ext-diff", "--no-textconv", "--no-relative", "--name-only", "-z", "HEAD").stdout.split(b"\0") if n}
+        for line in safe_git(here, "ls-tree", "-r", "-z", "HEAD").stdout.split(b"\0"):  # a submodule that stands on another commit
+            info, _, name = line.partition(b"\t")
+            sub = Path(here, os.fsdecode(name))
+            if b" commit " in info and (sub / ".git").exists() and safe_git(sub, "rev-parse", "HEAD").stdout.split() != info.split()[2:]:
+                lost.add(os.fsdecode(name))
+        if lost:
+            stop.append(("NOT COMMITTED", f"{hit[0].label}: {len(lost)} file(s) in its worktree, for example {min(lost)}"))
+        unknown = behind_filter(here)
+        if unknown:
+            open_.append(f"{hit[0].label}: {len(unknown)} file(s) in its worktree go through a git filter, so nobody knows whether they are committed, for example {unknown[0]}")
     return stop, open_
 
 
 def report(base, branches, stop, see, open_):
-    print(f"base {base}. Checked: " + ", ".join(f"{b.label} ({len(b.files)} files)" for b in branches))
+    print(f"base {base}. Checked: " + shown(", ".join(f"{b.label} ({len(b.files)} files)" for b in branches)))
     for word, rows in (("STOP", stop), ("LOOK", see)):
         for kind, text in rows:
-            print(f"{word}  {kind:<14} {text}")
+            print(f"{word}  {kind:<14} {shown(text)}")
     for text in open_:
-        print(f"NOT CHECKED  {text}")
+        print(f"NOT CHECKED  {shown(text)}")
     clean = [b.label for b in branches if not any(re.search(rf"(?<![\w/-]){re.escape(b.label)}(?![\w/-])", t) for _, t in stop)]
     if clean and stop:
-        print("Can land first, no STOP line names them: " + ", ".join(clean))
+        print("Can land first, no STOP line names them: " + shown(", ".join(clean)))
     print(f"{len(stop)} STOP, {len(see)} LOOK, {len(open_)} not checked. The tests were not run: run them after each merge.")
     return 1 if stop else 3 if open_ else 0
 
@@ -367,7 +447,7 @@ def main(argv=None):
             open_ += [f"{t}: no branch was given" for t in tasks if tasks[t]["writes"] and t not in seen]
         return report(a.base, branches, more + stop, see, open_ + more_open)
     except Stop as e:
-        print(f"land_check: nothing was checked: {e}", file=sys.stderr)
+        print(f"land_check: nothing was checked: {shown(str(e))}", file=sys.stderr)
         return 2
     except subprocess.CalledProcessError as e:
         print(f"land_check: the demo could not be made: {e}", file=sys.stderr)

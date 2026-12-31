@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/agent-fleet-dispatcher-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.0"
+  version: "0.5.1"
 ---
 
 # Agent Fleet Dispatcher Agent
@@ -85,7 +85,8 @@ Heavy jobs (browsers, builds, whole test suites) share one machine: two or three
 
 `land_check.py` compares text and names. It does not run the tests, does not know whether the code is right and misses two
 branches that disagree in meaning, such as one that renames a column the other reads. GONE looks at the files the other branch
-changed and at ordinary imports, so an import built from pieces is missed. `plan_check.py` compares the paths that the plan
+changed and at ordinary imports, so an import built from pieces is missed. It starts no program named in the
+repo's git config, so your own merge drivers are not used and files behind a filter other than Git LFS are NOT CHECKED for lost work. `plan_check.py` compares the paths that the plan
 names and does not see files a task changes without saying so.
 
 ## Before you hand it over

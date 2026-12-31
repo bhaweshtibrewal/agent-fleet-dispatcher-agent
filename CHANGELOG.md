@@ -2,6 +2,14 @@
 
 All notable changes to Agent Fleet Dispatcher Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- Fixed: `land_check.py` could start a program that the `.git/config` of the checked repo names: a merge driver, a filter or the program of a remote. A plain `git clone` does not carry that config, a zip or a copied folder does. It starts none of them now. **So a merge driver of your own is not used: a file that needs it is shown as an ordinary merge.**
+- Changed: a file behind a git filter is compared without the filter. Git LFS files are told apart, others are NOT CHECKED (exit 3).
+- Fixed: with `diff.noprefix` in the git settings TEST CUT and WRITTEN TWICE were lost without a word. With `status.showUntrackedFiles=no` NOT COMMITTED missed new files.
+- Fixed: a file name in the repo could write a false summary line on the screen.
+- Fixed: a Python file with very many blank lines made the check slow.
+
 ## v0.5.0
 
 - New: `scripts/land_check.py` checks the finished branches of several agents together before you merge. It finds conflicts, two numbered files with one number, a file one branch removes and another still names, two versions of one package, changes outside a task's write paths, work that was never committed, tests that were removed or skipped, lock files changed twice and one function written twice. It reads git and changes nothing. Tests and a demo included.
