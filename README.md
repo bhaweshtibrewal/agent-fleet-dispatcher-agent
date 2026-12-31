@@ -19,7 +19,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Agent Fleet Dispatcher Agent** (job title: Agent Fleet Dispatcher) is a free, open-source AI agent skill. It sizes each request as small, medium, large or research, then runs it inline or through the fewest agents with a checked plan and parallel launches. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Agent Fleet Dispatcher Agent** is a free, open-source AI agent skill. It checks the branches of several coding agents together before you merge them, keeps two agents out of the same file and says when no agent is needed. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 **Three agents worked overnight and each says "done, tests pass". Can you merge them?** Git warns you about one of these six
 things. The rest merges without a word and breaks later:
@@ -67,11 +67,6 @@ Readers run in parallel with one question each and short answers that cite their
 
 **What it won't do:** routing business asks to department heads (use the [Chief of Staff Agent](https://github.com/bhaweshtibrewal/chief-of-staff-agent)) or writing and linting one brief (use the [Task Brief Writer Agent](https://github.com/bhaweshtibrewal/task-brief-writer-agent)).
 
-**What the script does not see:** `land_check.py` compares text and names. It does not run the tests, does not know whether the code is right and misses two
-branches that disagree in meaning, such as one that renames a column the other reads. It starts no program named in the
-repo's git config, so your own merge drivers are not used and files behind a filter other than Git LFS are NOT CHECKED for lost work. `plan_check.py` compares the paths that
-the plan names and does not see files that a task changes without saying so (a lock file for example).
-
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
@@ -81,6 +76,11 @@ the plan names and does not see files that a task changes without saying so (a l
 4. **A size for each ask**, so a small job gets no agent.
 5. **A plan that is checked before the start.** One owner, write paths, needs and a done line that can be checked. It prints which tasks start together.
 6. **Templates** for the brief and the hand-back note, with a line for what already failed.
+
+**What the script does not see:** `land_check.py` compares text and names. It does not run the tests, does not know whether the code is right and misses two
+branches that disagree in meaning, such as one that renames a column the other reads. It starts no program named in the
+repo's git config, so your own merge drivers are not used and files behind a filter other than Git LFS are NOT CHECKED for lost work. `plan_check.py` compares the paths that
+the plan names and does not see files that a task changes without saying so (a lock file for example).
 
 </details>
 
@@ -170,6 +170,8 @@ The skill loads when a request looks like one of these:
 ## Example prompts
 
 ```text
+Three agents finished their branches last night. Can I merge them and in which order?
+
 Size this request, and if it needs agents, write and check the plan before launching anything.
 
 Plan the checkout redesign across parallel builders. Make sure no two of them edit the same files.
@@ -220,7 +222,7 @@ Helper scripts run only where the agent can run code. The Gemini app and the Cla
 
 ### What is Agent Fleet Dispatcher Agent?
 
-Agent Fleet Dispatcher Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It sizes each request as small, medium, large or research, then runs it inline or through the fewest agents with a checked plan and parallel launches.
+Agent Fleet Dispatcher Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It checks the branches of several coding agents together before you merge them, keeps two agents out of the same file and says when no agent is needed.
 
 ### Is Agent Fleet Dispatcher Agent a Claude skill?
 
