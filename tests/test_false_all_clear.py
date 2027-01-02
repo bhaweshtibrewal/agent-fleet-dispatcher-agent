@@ -58,3 +58,13 @@ def test_plan_file_with_a_mark_and_missing_plan():
         assert run(raw)[0] == 0, run(raw)[1]
     code, text = run(None)
     assert code == 2 and "nothing was checked" in text, text
+
+
+def test_abbreviations_are_not_a_path_in_a_done_line():
+    good = PLAN.format("x/a.py", "x/b.py")
+    for done in ("all pages translated, e.g. the home page", "the copy is clear, i.e. a reader gets it", "tests and/or docs updated", "n/a"):
+        code, text = run(good.replace("done: `make b` passes", "done: " + done))
+        assert code == 1 and "T2: done line has nothing checkable" in text, (done, text)
+    for done in ("e.g. `make b` passes", "docs/guide.md exists, i.e. the guide is written"):
+        code, text = run(good.replace("done: `make b` passes", "done: " + done))
+        assert code == 0, (done, text)

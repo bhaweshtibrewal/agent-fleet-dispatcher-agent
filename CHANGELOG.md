@@ -2,6 +2,10 @@
 
 All notable changes to Agent Fleet Dispatcher Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.4
+
+- Fixed: `plan_check.py` took "e.g." and "i.e." and "and/or" and "n/a" in a done line for a file name. So a done line with nothing checkable passed. Those words no longer count as a path.
+
 ## v0.5.3
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

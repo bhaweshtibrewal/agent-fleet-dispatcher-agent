@@ -34,6 +34,8 @@ CHECKABLE = re.compile(
     r"|\b\d+(?:\.\d+)?\s*(?:%|ms|s|sec|seconds?|minutes?|kb|mb|gb|bytes?|rows?|lines?|tests?|errors?|warnings?)\b",
     re.I,
 )
+# Words with a dot or a slash that are not a file: "e.g. the home page" names no path.
+NOT_A_PATH = re.compile(r"(?<![\w./-])(?:e\.g|i\.e|and/or|n/a)(?![\w/-])\.?", re.I)
 CELLS = ("owner", "writes", "needs", "done")
 TASK = re.compile(r"^\s*([A-Za-z][\w.-]{0,31})\s*\|(.*)$")
 
@@ -181,7 +183,7 @@ def check(plan):
             errors.append(f"{tid}: no done line")
         elif VAGUE.search(t["done"]):
             errors.append(f"{tid}: done line is vague")
-        elif not CHECKABLE.search(t["done"]):
+        elif not CHECKABLE.search(NOT_A_PATH.sub(" ", t["done"])):
             errors.append(f"{tid}: done line has nothing checkable (a backtick command, a path, a URL or a number with a unit or comparison)")
         if not t["writes"] and "review" not in owner.lower() and "read" not in owner.lower():
             warnings.append(f"{tid}: writes nothing; fine for a reader or reviewer, odd for a builder")
